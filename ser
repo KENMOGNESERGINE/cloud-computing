@@ -1,0 +1,581 @@
+Skip to content
+Chat history
+
+You said:
+Logistic Regression Classification (8 marks)
+Model:
+  
+Tasks:
+1.	Compute probability when x=3.0. (2 marks)
+2.	Classify using threshold 0.5. (2 mark)
+3.	Metrics calculation – Assume you have the following predicted probabilities and actual classes:
+Actual (y)	Predicted P(y=1)
+1	0.82
+0	0.35
+1	0.60
+0	0.40
+Calculate Accuracy and Precision. (4 marks)
+c) k-Means Clustering (8 marks)
+Initial centroids: C1 = (2, 3), C2 = (8, 7)
+Point	X	Y
+A	1	2
+B	2	2
+C	9	6
+D	8	8
+Tasks:
+1.	Assign points to nearest centroid using Euclidean distance. (2 marks)
+2.	Recalculate centroids based on new clusters. (2 marks)
+3.	Repeat one more iteration if needed. (2 marks)
+4.	Metrics calculation – Compute Within-Cluster Sum of Squares (WCSS) for the final clustering result. (2 marks)
+d) Logic and Representation (10 marks)
+Given:
+•	"All AI systems that learn are intelligent."
+•	"Some intelligent systems fail."
+•	"No system that fails is perfect."
+i. Translate to predicate logic (4 marks)
+ii. Build a semantic network showing relationships (3 marks)
+iii. State two rules for inference (3 marks)
+Question 2: Supervised Learning Analysis (10 marks)
+Part B: SVM Margin Classifier (5 marks)
+Data (2D):
+Point	X1	X2	Class
+A	2	3	+1
+B	4	5	+1
+C	1	1	-1
+D	3	1	-1
+i. Plot points
+ii. Propose a separating line (e.g., y = x)
+iii. Compute margin distance
+iv. Show vector of support
+Question 3: DBSCAN Clustering (10 marks)
+Dataset (ε = 2, MinPts = 2):
+Point	X	Y
+P1	1	2
+P2	1	3
+P3	2	2
+P4	8	8
+P5	8	9
+P6	0	10
+i. Identify core points
+ii. Show cluster membership
+iii. Identify noise points
+Question 4: Constraint Satisfaction (5 marks)
+You must assign 3 teachers (T1, T2, T3) to 3 courses (C1, C2, C3).
+Constraints:
+•	T1 cannot teach C2
+•	T2 can only teach C2 or C3
+•	T3 must teach C1
+i. Represent this as a CSP
+ii. Use backtracking to find one valid assignment
+Question 5: Feedforward Neural Network (10 marks)
+Inputs	Weights	Bias
+X1=0.6	W1=0.5	0.2
+X2=0.4	W2=0.8	
+i. Compute Z = X1W1 + X2W2 + Bias
+ii. Apply ReLU and Sigmoid activation
+iii. Which one is better for binary classification?
+Question 6: NLP and Language Models :Tokenization and TF-IDF (10 marks)
+Corpus:
+Doc	Text
+D1	"AI is the future of automation"
+D2	"AI and machine learning"
+D3	"Automation and robotics"
+i. Tokenize all documents
+ii. Create term frequency table
+iii. Compute TF-IDF for word "AI" in D1 and D2
+
+
+ChatGPT said:
+
+Thought for 21s
+Nice — I’ll work through each question step-by-step and show calculations. Where the problem statement lacked a definition I made a clear, reasonable assumption and said so.
+
+Question 1 — Logistic Regression Classification (8 marks)
+Assumption: no explicit model given, so I use the standard logistic (sigmoid) function σ(z)=1/(1+e^{−z}) with input z = x. (If you intended a different linear model z = w·x + b, tell me and I’ll recompute.)
+
+a) 1. Compute probability when x = 3.0. (2 marks)
+Using σ(3.0):
+
+P
+(
+y
+=
+1
+)
+=
+σ
+(
+3
+)
+=
+1
+1
++
+e
+−
+3
+.
+P(y=1)=σ(3)= 
+1+e 
+−3
+ 
+1
+​
+ .
+Calculate:
+
+e^{-3} ≈ 0.04978707
+
+So P ≈ 1 / (1 + 0.04978707) ≈ 0.9525741268 ≈ 0.9526.
+
+a) 2. Classify using threshold 0.5. (2 marks)
+Since 0.9526 > 0.5 → predict class 1.
+
+a) 3. Metrics calculation (4 marks)
+Given predicted probabilities and actuals:
+
+Actual y	Pred P(y=1)	Pred class (threshold 0.5)
+1	0.82	1
+0	0.35	0
+1	0.60	1
+0	0.40	0
+Predicted classes match actuals for all 4 examples.
+
+Accuracy = (TP + TN) / total = 4/4 = 1.0 (100%).
+
+Precision = TP / (TP + FP). TP = two positives correctly predicted (rows 1 & 3) = 2. FP = 0. So precision = 2 / (2 + 0) = 1.0 (100%).
+
+Question 1 c) — k-Means Clustering (8 marks)
+Initial centroids: C1 = (2,3), C2 = (8,7)
+Points: A(1,2), B(2,2), C(9,6), D(8,8)
+
+1. Assign points to nearest centroid using Euclidean distance. (2 marks)
+Compute distances (Euclidean):
+
+For A(1,2):
+
+d(A,C1)=√[(1−2)²+(2−3)²]=√(1+1)=√2 ≈ 1.414
+
+d(A,C2)=√[(1−8)²+(2−7)²]=√(49+25)=√74 ≈ 8.602 → assign C1
+
+For B(2,2):
+
+d(B,C1)=√[(2−2)²+(2−3)²]=√(0+1)=1
+
+d(B,C2)=√[(2−8)²+(2−7)²]=√(36+25)=√61 ≈ 7.810 → assign C1
+
+For C(9,6):
+
+d(C,C1)=√[(9−2)²+(6−3)²]=√(49+9)=√58 ≈ 7.616
+
+d(C,C2)=√[(9−8)²+(6−7)²]=√(1+1)=√2 ≈ 1.414 → assign C2
+
+For D(8,8):
+
+d(D,C1)=√[(8−2)²+(8−3)²]=√(36+25)=√61 ≈ 7.810
+
+d(D,C2)=√[(8−8)²+(8−7)²]=√(0+1)=1 → assign C2
+
+So clusters after first assignment:
+
+Cluster 1 (C1): A, B
+
+Cluster 2 (C2): C, D
+
+2. Recalculate centroids based on new clusters. (2 marks)
+New C1 = mean(A,B) = ((1+2)/2, (2+2)/2) = (1.5, 2.0)
+New C2 = mean(C,D) = ((9+8)/2, (6+8)/2) = (8.5, 7.0)
+
+3. Repeat one more iteration if needed. (2 marks)
+Compute assignments with new centroids:
+
+For A(1,2):
+
+d to new C1 = √[(1−1.5)²+(2−2)²] = 0.5
+
+d to new C2 = √[(1−8.5)²+(2−7)²] ≈ large ≈ 9.013 → C1
+
+For B(2,2):
+
+d to C1 = √[(2−1.5)²+0²] = 0.5
+
+d to C2 ≈ 8.112 → C1
+
+For C(9,6):
+
+d to C1 ≈ 7.616 (same as before)
+
+d to C2 = √[(9−8.5)²+(6−7)²] = √(0.25+1)=√1.25 ≈ 1.118 → C2
+
+For D(8,8):
+
+d to C1 ≈ 7.207
+
+d to C2 = √[(8−8.5)²+(8−7)²] = √(0.25+1)=√1.25 ≈ 1.118 → C2
+
+Assignments unchanged → algorithm has converged. (No further change required.)
+
+4. Compute Within-Cluster Sum of Squares (WCSS) for final clusters. (2 marks)
+WCSS = sum over clusters of sum over points in cluster of squared distance to cluster centroid.
+
+Cluster1 (centroid (1.5,2.0)):
+
+A: dist = 0.5 → squared = 0.25
+
+B: dist = 0.5 → squared = 0.25
+Cluster1 WCSS = 0.25 + 0.25 = 0.5
+
+Cluster2 (centroid (8.5,7.0)):
+
+C: dist ≈ 1.118 → squared ≈ 1.25
+
+D: dist ≈ 1.118 → squared ≈ 1.25
+Cluster2 WCSS = 1.25 + 1.25 = 2.5
+
+Total WCSS = 0.5 + 2.5 = 3.0.
+
+Question 1 d) — Logic and Representation (10 marks)
+Given statements:
+
+(S1) "All AI systems that learn are intelligent."
+
+(S2) "Some intelligent systems fail."
+
+(S3) "No system that fails is perfect."
+
+i. Translate to predicate logic (4 marks)
+Let predicates:
+
+System(x): x is a system
+
+AI(x): x is an AI system
+
+Learn(x): x learns
+
+Intelligent(x): x is intelligent
+
+Fail(x): x fails
+
+Perfect(x): x is perfect
+
+Formal translations:
+
+S1: ∀x [ (AI(x) ∧ Learn(x)) → Intelligent(x) ]
+
+S2: ∃x [ Intelligent(x) ∧ Fail(x) ]
+
+S3: ∀x [ Fail(x) → ¬Perfect(x) ]
+
+(If you want to restrict only to systems, you can add System(x) conjuncts, e.g. ∀x[(System(x) ∧ AI(x) ∧ Learn(x)) → Intelligent(x)].)
+
+ii. Semantic network showing relationships (3 marks)
+(Described textually — nodes and labeled edges)
+
+Nodes: {AI-system, learns, intelligent, fails, perfect, some-system}
+
+Edges (examples):
+
+AI-system —[if learns →]→ intelligent. (From S1)
+
+intelligent —[some instances →]→ fails. (From S2; an existential link to a particular instance node, e.g. node s1 with edges s1: intelligent and s1: fails.)
+
+fails —[implies not]→ perfect. (From S3)
+
+So you’d have a node representing a particular system s1 that links s1 -> Intelligent and s1 -> Fails, and from Fails there is a directed edge to ¬Perfect. The AI-system node would have a conditional edge (if it also has learns) to Intelligent.
+
+iii. State two rules for inference (3 marks)
+Two general inference rules (and how to apply them here):
+
+Universal Instantiation + Modus Ponens
+From ∀x[(AI(x) ∧ Learn(x)) → Intelligent(x)] and a fact AI(a) ∧ Learn(a), infer Intelligent(a).
+
+Existential Instantiation + Modus Ponens
+From ∃x[Intelligent(x) ∧ Fail(x)], instantiate a witness c with Intelligent(c) ∧ Fail(c). Then from Fail(c) and ∀x[Fail(x) → ¬Perfect(x)] infer ¬Perfect(c).
+
+(These two show how to go from the given premises to conclude “there exists an intelligent system that is not perfect.”)
+
+Question 2 — Supervised Learning Analysis (SVM Margin Classifier) (10 marks)
+Data points (2D):
+A (2,3) class +1
+B (4,5) class +1
+C (1,1) class −1
+D (3,1) class −1
+
+i. Plot points
+(Described verbally)
+
+Positive class (+1) at (2,3) and (4,5) — they lie above the line y = x.
+
+Negative class (−1) at (1,1) and (3,1) — (1,1) on/near diagonal, (3,1) below diagonal.
+
+ii. Propose a separating line (e.g., y = x + 0.5)
+I propose: y = x + 0.5, which separates:
+
+Check signs:
+
+A: 3 ? (2 + 0.5 = 2.5) → 3 > 2.5 → positive (correct)
+
+B: 5 > 4.5 → positive (correct)
+
+C: 1 < 1.5 → negative (correct)
+
+D: 1 < 3.5 → negative (correct)
+
+So y = x + 0.5 separates correctly.
+
+iii. Compute margin distance (distance from nearest points to the separating line)
+Line y = x + 0.5 → rewrite as f(x,y) = x − y + 0.5 = 0. Weight vector w = (1, −1), bias c = 0.5.
+
+Distance from (x0,y0) to line = |x0 − y0 + 0.5| / √(1² + (−1)²) = |x0 − y0 + 0.5| / √2.
+
+Compute distances:
+
+A(2,3): |2 − 3 + 0.5| / √2 = |−0.5|/1.4142 = 0.3536
+
+B(4,5): |4 − 5 + 0.5| / √2 = 0.3536
+
+C(1,1): |1 − 1 + 0.5| / √2 = 0.3536
+
+D(3,1): |3 − 1 + 0.5| / √2 = |2.5|/1.4142 = 1.7678
+
+The margin (distance from separating hyperplane to nearest points) is the minimum of these distances = 0.3536. The support vectors are A, B, and C (they lie at the margin distance).
+
+iv. Show vector of support
+The SVM weight vector (normal to the decision boundary) is w = (1, −1) (proportional — could be normalized).
+
+Normalized direction = w / ||w|| = (1, −1) / √2 ≈ (0.7071, −0.7071).
+
+Support vectors: points A(2,3), B(4,5), C(1,1) (they are the nearest points achieving the margin).
+
+Question 3 — DBSCAN Clustering (10 marks)
+Dataset (ε = 2, MinPts = 2):
+P1(1,2), P2(1,3), P3(2,2), P4(8,8), P5(8,9), P6(0,10)
+
+Neighborhood facts (pairwise quick distances):
+
+Dist(P1,P2) = 1
+
+Dist(P1,P3) = 1
+
+Dist(P2,P3) ≈ 1.414
+→ P1,P2,P3 are mutually within ε=2.
+
+Dist(P4,P5) = 1 → they are within ε.
+
+P6 distances to others: to P2: √[(0−1)²+(10−3)²]=√(1+49)=7.07 etc. So P6 far from all.
+
+i. Identify core points
+With MinPts = 2 (meaning at least 2 points in ε-neighborhood including itself, i.e., at least one other neighbor), check:
+
+P1 neighbors within ε: {P1,P2,P3} → count 3 ≥ 2 → core
+
+P2 neighbors: {P1,P2,P3} → core
+
+P3 neighbors: {P1,P2,P3} → core
+
+P4 neighbors: {P4,P5} → count 2 ≥ 2 → core
+
+P5 neighbors: {P4,P5} → core
+
+P6 neighbors: {P6} only → count 1 < 2 → not core
+
+ii. Show cluster membership
+Cluster 1: {P1, P2, P3} (dense region)
+
+Cluster 2: {P4, P5}
+
+iii. Identify noise points
+Noise: P6 (no neighbors within ε and hence not reachable).
+
+Question 4 — Constraint Satisfaction (5 marks)
+We must assign teachers T1,T2,T3 to courses C1,C2,C3 with constraints:
+
+T1 cannot teach C2
+
+T2 can only teach C2 or C3
+
+T3 must teach C1
+
+i. Represent as CSP
+Variables: assign(T1), assign(T2), assign(T3) where assign(Ti) ∈ {C1,C2,C3}
+
+Constraints:
+
+assign(T3) = C1
+
+assign(T1) ≠ C2
+
+assign(T2) ∈ {C2, C3}
+
+All teachers assigned to distinct courses (if one-to-one mapping required): assign(Ti) are all different.
+
+ii. Use backtracking to find one valid assignment
+Backtracking trace (one solution):
+
+From constraint 1 set assign(T3) = C1.
+
+Remaining courses: {C2, C3} for T1 and T2.
+
+T2 must be C2 or C3. Try T2 = C2.
+
+Then T1 must take remaining course C3 (check T1 ≠ C2 satisfied).
+
+That yields valid assignment:
+
+T1 → C3
+
+T2 → C2
+
+T3 → C1
+
+(If we had tried T2 = C3, then T1 would be C2 but violates T1 cannot teach C2, so that branch fails.)
+
+Question 5 — Feedforward Neural Network (10 marks)
+Given:
+
+X1 = 0.6, W1 = 0.5
+
+X2 = 0.4, W2 = 0.8
+
+Bias = 0.2
+
+i. Compute 
+Z
+=
+X
+1
+W
+1
++
+X
+2
+W
+2
++
+Bias
+Z=X 
+1
+​
+ W 
+1
+​
+ +X 
+2
+​
+ W 
+2
+​
+ +Bias
+Z
+=
+0.6
+×
+0.5
++
+0.4
+×
+0.8
++
+0.2
+=
+0.30
++
+0.32
++
+0.20
+=
+0.82.
+Z=0.6×0.5+0.4×0.8+0.2=0.30+0.32+0.20=0.82.
+So Z = 0.82.
+
+ii. Apply ReLU and Sigmoid activation
+ReLU(Z) = max(0, 0.82) = 0.82.
+
+Sigmoid(Z) = 1 / (1 + e^{−0.82}) ≈ 1 / (1 + 0.4404) ≈ 0.694.
+
+So ReLU = 0.82, Sigmoid ≈ 0.694.
+
+iii. Which one is better for binary classification?
+For the output layer of a binary classifier, sigmoid is typically better because it maps Z to (0,1) and can be interpreted as a probability; combined with binary cross-entropy loss it is standard.
+
+ReLU is excellent for hidden layers (helps avoid vanishing gradients) but not appropriate alone for a probabilistic output.
+Answer: Sigmoid is better for the output node for binary classification.
+
+Question 6 — NLP and Language Models: Tokenization and TF-IDF (10 marks)
+Corpus:
+
+D1: "AI is the future of automation"
+
+D2: "AI and machine learning"
+
+D3: "Automation and robotics"
+
+(Use simple whitespace tokenization and lowercase normalization.)
+
+i. Tokenize all documents
+Lowercased tokens:
+
+D1 tokens: ["ai", "is", "the", "future", "of", "automation"] (6 tokens)
+
+D2 tokens: ["ai", "and", "machine", "learning"] (4 tokens)
+
+D3 tokens: ["automation", "and", "robotics"] (3 tokens)
+
+ii. Create term frequency (TF) table (raw counts and normalized TF = count/total)
+I'll show counts and normalized TF for the vocabulary of words that appear.
+
+Vocabulary: ai, is, the, future, of, automation, and, machine, learning, robotics
+
+Counts and TF:
+
+Term	Count D1	TF D1 (count/6)	Count D2	TF D2 (count/4)	Count D3	TF D3 (count/3)
+ai	1	1/6 ≈ 0.1667	1	1/4 = 0.25	0	0
+is	1	0.1667	0	0	0	0
+the	1	0.1667	0	0	0	0
+future	1	0.1667	0	0	0	0
+of	1	0.1667	0	0	0	0
+automation	1	0.1667	0	0	1	1/3 ≈ 0.3333
+and	0	0	1	0.25	1	0.3333
+machine	0	0	1	0.25	0	0
+learning	0	0	1	0.25	0	0
+robotics	0	0	0	0	1	0.3333
+(You can use raw counts or normalized TF depending on the TF-IDF variant; I used normalized TF above.)
+
+iii. Compute TF-IDF for word "AI" in D1 and D2
+Use standard definitions:
+
+N = number of documents = 3
+
+document frequency df("ai") = number of docs containing "ai" = 2 (D1 and D2)
+
+IDF("ai") = ln(N / df) = ln(3/2) ≈ 0.4054651081
+
+Using normalized TF (from part ii):
+
+TF("ai", D1) = 1/6 ≈ 0.1666667
+
+TF("ai", D2) = 1/4 = 0.25
+
+So:
+
+TF-IDF("ai", D1) = 0.1666667 × 0.4054651 ≈ 0.06758
+
+TF-IDF("ai", D2) = 0.25 × 0.4054651 ≈ 0.10137
+
+(If you prefer raw-count TF, multiply counts by the same IDF.)
+
+If you want, I can:
+
+Recompute the logistic regression part for a specific linear model z = w·x + b if you give w and b.
+
+Produce plots for SVM and k-means, or export a one-page PDF with all worked solutions.
+
+Convert logic semantics to a small truth-table or draw the semantic network as an image.
+
+Which of those (if any) would you like next?
+
+
+
+
+No file chosenNo file chosen
+ChatGPT can make mistakes. Check important info.
